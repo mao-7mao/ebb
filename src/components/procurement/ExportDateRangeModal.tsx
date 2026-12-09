@@ -5,8 +5,6 @@ import {
   Download, 
   X, 
   FileSpreadsheet, 
-  CheckCircle2, 
-  Clock, 
   Filter
 } from "lucide-react";
 import { ProcurementItem } from "../../types/procurement";

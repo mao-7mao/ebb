@@ -9,10 +9,7 @@ import {
   Info, 
   Maximize2,
   Minimize2,
-  Sliders,
-  ShieldCheck,
-  CheckCircle2,
-  Database
+  CheckCircle2
 } from "lucide-react";
 import QRCodeLib from "qrcode";
 import { EXTERNAL_LINKS } from "../../config/externalLinks";

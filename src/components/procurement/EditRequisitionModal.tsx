@@ -6,10 +6,7 @@ import {
   CurrencyCode 
 } from "../../types/procurement";
 import { 
-  CURRENCY_CONFIG, 
-  convertToTwdEstimate,
-  DEFAULT_SHOPPING_PLATFORMS,
-  DEFAULT_VENDORS
+  convertToTwdEstimate
 } from "../../data/procurementData";
 import { 
   X, 
@@ -20,10 +17,8 @@ import {
   ExternalLink, 
   Building2, 
   AlertCircle, 
-  CheckCircle2,
   Package,
-  FlaskConical,
-  Cpu
+  FlaskConical
 } from "lucide-react";
 
 interface EditRequisitionModalProps {

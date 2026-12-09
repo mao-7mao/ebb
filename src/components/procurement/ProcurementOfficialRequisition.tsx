@@ -6,13 +6,10 @@ import {
   X, 
   FileSpreadsheet, 
   FileText, 
-  Check, 
-  ExternalLink,
   Loader2,
   FileCode
 } from "lucide-react";
 import NsysuEmblem from "./NsysuEmblem";
-import { CURRENCY_CONFIG, formatPriceWithCurrency } from "../../data/procurementData";
 import { extractDateOnly } from "../../utils/dateUtils";
 import { downloadRequisitionDocx, generateRequisitionMhtmlContent } from "../../utils/docxExportService";
 
@@ -184,6 +181,19 @@ export default function ProcurementOfficialRequisition({
     window.print();
   };
 
+  const buildExportLines = () =>
+    flattenedLines.map(l => ({
+      nameWithSpec: l.nameWithSpec,
+      productUrl: l.productUrl,
+      unitPrice: l.unitPrice,
+      currency: l.currency,
+      quantity: l.quantity,
+      unit: l.unit,
+      subtotal: l.subtotal,
+      purpose: l.purpose,
+      vendorAndPlatform: l.vendorAndPlatform
+    }));
+
   // Export to native Word (.docx) - recommended, fixes image display failure in Word
   const handleExportWordDocx = async () => {
     setIsExportingWord(true);
@@ -195,17 +205,7 @@ export default function ProcurementOfficialRequisition({
         assistantReviewer,
         professorReviewer,
         isApproved: primaryReq.status === "approved" || primaryReq.status === "purchased",
-        flattenedLines: flattenedLines.map(l => ({
-          nameWithSpec: l.nameWithSpec,
-          productUrl: l.productUrl,
-          unitPrice: l.unitPrice,
-          currency: l.currency,
-          quantity: l.quantity,
-          unit: l.unit,
-          subtotal: l.subtotal,
-          purpose: l.purpose,
-          vendorAndPlatform: l.vendorAndPlatform
-        })),
+        flattenedLines: buildExportLines(),
         currencyUnitLabel: getCurrencyUnitLabel(),
         primaryTotalAmount,
         grandTotalTwdEstimate,
@@ -229,17 +229,7 @@ export default function ProcurementOfficialRequisition({
       assistantReviewer,
       professorReviewer,
       isApproved: primaryReq.status === "approved" || primaryReq.status === "purchased",
-      flattenedLines: flattenedLines.map(l => ({
-        nameWithSpec: l.nameWithSpec,
-        productUrl: l.productUrl,
-        unitPrice: l.unitPrice,
-        currency: l.currency,
-        quantity: l.quantity,
-        unit: l.unit,
-        subtotal: l.subtotal,
-        purpose: l.purpose,
-        vendorAndPlatform: l.vendorAndPlatform
-      })),
+      flattenedLines: buildExportLines(),
       currencyUnitLabel: getCurrencyUnitLabel(),
       primaryTotalAmount
     });
@@ -254,9 +244,6 @@ export default function ProcurementOfficialRequisition({
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
   };
-
-  // Default export action (points to the robust native docx export)
-  const handleExportWord = handleExportWordDocx;
 
   // Export to CSV
   const handleExportCsv = () => {

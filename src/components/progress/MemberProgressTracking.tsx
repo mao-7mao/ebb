@@ -5,13 +5,11 @@ import {
   ExternalMember, 
   CombinedMember, 
   ProgressFilterState, 
-  ProgressStatus, 
-  ProgressCategory 
+  ProgressStatus 
 } from "../../types/progress";
 import { 
   initialProgressEntries, 
   initialExternalMembers, 
-  DEFAULT_TAGS, 
   STATUS_CONFIG, 
   CATEGORY_CONFIG 
 } from "../../data/initialProgressData";
@@ -30,16 +28,11 @@ import {
   UserPlus, 
   FileText, 
   Search, 
-  Filter, 
   RotateCcw, 
   Sparkles, 
   AlertCircle, 
-  CheckCircle2, 
-  FolderGit2, 
   Users, 
   TrendingUp, 
-  Clock, 
-  SlidersHorizontal,
   RefreshCw
 } from "lucide-react";
 import { 

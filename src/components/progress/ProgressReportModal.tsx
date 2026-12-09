@@ -6,12 +6,9 @@ import {
   Printer, 
   Copy, 
   Check, 
-  Download, 
-  Calendar, 
   Sparkles, 
   FileSpreadsheet, 
-  FileText, 
-  Filter 
+  FileText 
 } from "lucide-react";
 
 interface ProgressReportModalProps {
@@ -83,7 +80,7 @@ export default function ProgressReportModal({
       if (mEntries.length === 0) {
         text += `  (本區間內尚無新的進度更新)\n\n`;
       } else {
-        mEntries.forEach((e, idx) => {
+        mEntries.forEach((e) => {
           text += `  [${e.date}] ${e.is_key_event ? "★ [里程碑] " : ""}${e.title} (${STATUS_CONFIG[e.status]?.label || e.status})\n`;
           if (e.description) {
             text += `    說明: ${e.description.replace(/\n/g, " ")}\n`;

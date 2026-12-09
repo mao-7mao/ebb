@@ -31,13 +31,11 @@ import {
 import { 
   normalizeProcurementDate, 
   extractDateOnly, 
-  compareDatesDesc,
   getTodayTaipeiDate
 } from "../../utils/dateUtils";
 import { EXTERNAL_LINKS } from "../../config/externalLinks";
 import { 
   Search, 
-  Filter, 
   FileSpreadsheet, 
   Printer, 
   CheckCircle2, 
@@ -46,20 +44,16 @@ import {
   AlertCircle, 
   ExternalLink, 
   PlusCircle, 
-  Layers, 
   Sparkles, 
-  Building2, 
   Receipt,
   Download,
   Copy,
   Check,
   FlaskConical,
-  ChevronRight,
   Eye,
   Trash2,
   ClipboardList,
   PackageCheck,
-  Cloud,
   Calendar,
   CalendarRange,
   X
@@ -490,7 +484,6 @@ export default function ProcurementSystem() {
   // Professor Review Handler
   const handleProfessorReview = (id: string, approved: boolean, comment: string, purchaser: PurchaserType) => {
     const now = new Date().toISOString().split("T")[0];
-    const targetItem = items.find(i => i.id === id);
 
     const updated = items.map(item => {
       if (item.id === id) {

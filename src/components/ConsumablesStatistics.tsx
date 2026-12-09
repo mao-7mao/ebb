@@ -1,38 +1,26 @@
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { 
-  Package, 
   Search, 
   Plus, 
   Lock, 
-  Unlock, 
   CheckCircle, 
   AlertTriangle, 
   Clock, 
-  Calendar, 
-  FileText, 
   Download, 
   RefreshCw, 
   TrendingUp, 
-  TrendingDown, 
   User, 
   Filter, 
   X, 
   Edit3, 
-  EyeOff, 
-  Eye, 
   ShieldCheck, 
-  Layers, 
   ClipboardCheck, 
   History, 
-  ArrowRight,
   Boxes,
   HelpCircle,
   Save,
   ChevronDown,
-  Cloud,
   ListFilter,
-  Tag,
-  Info,
   Globe,
   QrCode,
   ExternalLink,
@@ -40,19 +28,16 @@ import {
   Minimize2,
   Copy,
   Check,
-  Printer,
   Settings,
-  Smartphone,
-  Share2
+  Smartphone
 } from "lucide-react";
 import QRCodeLib from "qrcode";
-import { members as initialMembers, Member } from "../data/labData";
+import { members as initialMembers } from "../data/labData";
 import { 
   ConsumableItem, 
   ConsumableTransaction, 
   StocktakeAudit, 
-  StocktakeAuditDetail,
-  ConsumableCategory 
+  StocktakeAuditDetail 
 } from "../types/consumables";
 import { 
   CONSUMABLE_CATEGORIES, 
@@ -60,13 +45,11 @@ import {
   INITIAL_TRANSACTIONS, 
   INITIAL_AUDIT_HISTORY 
 } from "../data/consumablesData";
-import { EXTERNAL_LINKS } from "../config/externalLinks";
 import { 
   fetchConsumablesFromCloud, 
   sendConsumablesWebhook, 
   sendConsumablesAdminAction,
   getValidAdminToken,
-  getConsumablesWebhookUrl,
   getConsumablesScriptUrl,
   saveConsumablesScriptUrl,
   CONSUMABLES_ADMIN_PASSWORD,

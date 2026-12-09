@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Type, Minus, Plus, RotateCcw } from "lucide-react";
+import { Type, RotateCcw } from "lucide-react";
 
 export type FontSizeLevel = "sm" | "md" | "lg" | "xl";
 

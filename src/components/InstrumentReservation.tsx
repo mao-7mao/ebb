@@ -7,11 +7,8 @@ import {
   Check, 
   Copy, 
   Info, 
-  Calendar, 
-  Clock, 
   Maximize2,
-  Minimize2,
-  Sparkles
+  Minimize2
 } from "lucide-react";
 import QRCodeLib from "qrcode";
 import { EXTERNAL_LINKS } from "../config/externalLinks";

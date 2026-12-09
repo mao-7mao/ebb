@@ -5,15 +5,11 @@ import { members, Member } from "../data/labData";
 import { 
   Check, 
   Download, 
-  RotateCw, 
   Upload, 
-  User, 
   Mail, 
   Phone, 
   Layers, 
   MapPin, 
-  QrCode, 
-  Globe, 
   RefreshCw,
   Sparkles,
   Search,
@@ -23,7 +19,6 @@ import {
 
 // Theme presets for the business card
 type GreenShade = "classic" | "jade" | "moss";
-type CardTexture = "none" | "leaf" | "hex" | "wave" | "biotech";
 
 interface GreenShadeColors {
   name: string;
@@ -237,7 +232,6 @@ export default function BusinessCardGenerator() {
   // Reference hooks to DOM elements for canvas export
   const frontCardRef = useRef<HTMLDivElement>(null);
   const backCardRef = useRef<HTMLDivElement>(null);
-  const logoInputRef = useRef<HTMLInputElement>(null);
   const qrInputRef = useRef<HTMLInputElement>(null);
 
   // Card container ref and scale state for perfect responsive aspect ratio on mobile
@@ -263,12 +257,23 @@ export default function BusinessCardGenerator() {
 
   // Is printing/exporting state to show spinner
   const [isExporting, setIsExporting] = useState(false);
-  const [isPngExporting, setIsPngExporting] = useState(false);
   const [exportTransparent, setExportTransparent] = useState(false);
 
   // Optional card section toggles
   const [showResearchField, setShowResearchField] = useState<boolean>(true);
   const [showQrCode, setShowQrCode] = useState<boolean>(true);
+
+  // Helper to derive default English title and full English name for a member
+  const getMemberCardDefaults = (member: Member) => {
+    const isExchange = member.role.includes("交換") || member.role.toLowerCase().includes("exchange");
+    const defaultTitle = isExchange ? (member.role_en || "Exchange Student") : (member.role.includes("博") ? "Ph.D. Student" : "Master's Student");
+    const cleanEnglishName = member.name_zh.match(/^[a-zA-Z\s]+$/) 
+      ? member.name_zh 
+      : member.name_en.includes(" ")
+        ? member.name_en
+        : `${member.name_en} ${member.name_en === "Fanny" ? "Lin" : member.name_en === "Kevin" ? "Yu" : member.name_en === "Kalin" ? "Chen" : member.name_en === "Eko" ? "Tang" : member.name_en === "Martin" ? "Chen" : member.name_en === "Peter" ? "Hua" : member.name_en === "Nina" ? "Chen" : member.name_en === "Chris" ? "Huang" : member.name_en === "Tina" ? "Wu" : "Scholar"}`;
+    return { defaultTitle, cleanEnglishName };
+  };
 
   // Trigger search / autofill if the name matches a member
   useEffect(() => {
@@ -293,13 +298,7 @@ export default function BusinessCardGenerator() {
     );
 
     if (matched) {
-      const isExchange = matched.role.includes("交換") || matched.role.toLowerCase().includes("exchange");
-      const defaultTitle = isExchange ? (matched.role_en || "Exchange Student") : (matched.role.includes("博") ? "Ph.D. Student" : "Master's Student");
-      const cleanEnglishName = matched.name_zh.match(/^[a-zA-Z\s]+$/) 
-        ? matched.name_zh 
-        : matched.name_en.includes(" ")
-          ? matched.name_en
-          : `${matched.name_en} ${matched.name_en === "Fanny" ? "Lin" : matched.name_en === "Kevin" ? "Yu" : matched.name_en === "Kalin" ? "Chen" : matched.name_en === "Eko" ? "Tang" : matched.name_en === "Martin" ? "Chen" : matched.name_en === "Peter" ? "Hua" : matched.name_en === "Nina" ? "Chen" : matched.name_en === "Chris" ? "Huang" : matched.name_en === "Tina" ? "Wu" : "Scholar"}`;
+      const { defaultTitle, cleanEnglishName } = getMemberCardDefaults(matched);
 
       // Auto-populate associated academic values
       setFormData(prev => ({
@@ -317,13 +316,7 @@ export default function BusinessCardGenerator() {
 
   // Handle autocomplete selection
   const handleSelectMember = (member: Member) => {
-    const isExchange = member.role.includes("交換") || member.role.toLowerCase().includes("exchange");
-    const defaultTitle = isExchange ? (member.role_en || "Exchange Student") : (member.role.includes("博") ? "Ph.D. Student" : "Master's Student");
-    const cleanEnglishName = member.name_zh.match(/^[a-zA-Z\s]+$/) 
-      ? member.name_zh 
-      : member.name_en.includes(" ")
-        ? member.name_en
-        : `${member.name_en} ${member.name_en === "Fanny" ? "Lin" : member.name_en === "Kevin" ? "Yu" : member.name_en === "Kalin" ? "Chen" : member.name_en === "Eko" ? "Tang" : member.name_en === "Martin" ? "Chen" : member.name_en === "Peter" ? "Hua" : member.name_en === "Nina" ? "Chen" : member.name_en === "Chris" ? "Huang" : member.name_en === "Tina" ? "Wu" : "Scholar"}`;
+    const { defaultTitle, cleanEnglishName } = getMemberCardDefaults(member);
 
     setFormData({
       nameZh: member.name_zh,
@@ -341,20 +334,6 @@ export default function BusinessCardGenerator() {
     setShowSuggestions(false);
   };
 
-  // Custom Logo upload handler
-  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        if (event.target?.result) {
-          setFormData(prev => ({ ...prev, logoUrl: event.target!.result as string }));
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
   // Custom QR Code upload handler
   const handleQrUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -367,12 +346,6 @@ export default function BusinessCardGenerator() {
       };
       reader.readAsDataURL(file);
     }
-  };
-
-  // Clear uploaded logo
-  const clearLogo = () => {
-    setFormData(prev => ({ ...prev, logoUrl: "" }));
-    if (logoInputRef.current) logoInputRef.current.value = "";
   };
 
   // Clear uploaded QR Code
@@ -392,19 +365,9 @@ export default function BusinessCardGenerator() {
     return formData.qrCodeUrl || generatedQrCodeUrl || undefined;
   };
 
-  // Render dynamic Plum Blossom Logo URL (Mini logo)
-  const getPlumLogoSource = (): string | undefined => {
-    return formData.logoUrl || plumLogoDataUrl || undefined;
-  };
-
   // Render dynamic NSYSU Main Logo URL (Full logo / Seal)
   const getNsysuLogoSource = (): string | undefined => {
     return formData.logoUrl || nsysuLogoDataUrl || undefined;
-  };
-
-  // Default fallback Logo URL
-  const getLogoSource = (): string | undefined => {
-    return getNsysuLogoSource();
   };
 
   // Helper to capture a card element cleanly as a high-resolution PNG data URL using native SVG foreignObject rendering
@@ -445,7 +408,6 @@ export default function BusinessCardGenerator() {
   // Export Front & Back as separate High-Res PNG images
   const exportAsPng = async () => {
     try {
-      setIsPngExporting(true);
       setIsExporting(true);
       
       const cardFront = frontCardRef.current;
@@ -477,7 +439,6 @@ export default function BusinessCardGenerator() {
       console.error("Export PNG Failed:", error);
       alert("PNG 檔案生成失敗，請確認上傳的圖片連結正確。");
     } finally {
-      setIsPngExporting(false);
       setIsExporting(false);
     }
   };

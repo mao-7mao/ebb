@@ -4,7 +4,6 @@ import {
   ClipboardList, 
   Search, 
   CheckCircle2, 
-  Users, 
   AlertCircle,
   ShieldCheck,
   Fish,
@@ -19,7 +18,6 @@ import {
   Download,
   RotateCcw,
   Plus,
-  X,
   Edit3,
   FileCode,
   CheckCheck

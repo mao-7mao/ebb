@@ -11,17 +11,10 @@ import {
   CheckCircle2, 
   XCircle, 
   Clock, 
-  ShoppingBag, 
   Mail, 
   FileText, 
-  Building2, 
   FlaskConical, 
   Package, 
-  Cpu, 
-  User, 
-  DollarSign, 
-  Calendar,
-  AlertTriangle,
   Receipt,
   Copy,
   Check,
@@ -148,7 +141,6 @@ export default function ProcurementDetailModal({
   };
 
   const statusBadge = getStatusBadge(item.status);
-  const requiresProfReview = item.requiresProfessorApproval || item.notifyProfessor || item.estimatedTotalPrice >= 3000;
   const hasChemicals = item.category === "chemical" || (item.items && item.items.some(sub => sub.category === "chemical"));
 
   // Assistant / Admin Review Handler

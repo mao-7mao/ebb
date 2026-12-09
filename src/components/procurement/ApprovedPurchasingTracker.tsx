@@ -7,30 +7,18 @@ import {
   UserRole,
   CurrencyCode 
 } from "../../types/procurement";
-import { formatPriceWithCurrency, CURRENCY_CONFIG } from "../../data/procurementData";
 import { extractDateOnly, getTodayTaipeiDate, normalizeProcurementDate } from "../../utils/dateUtils";
 import { 
   Search, 
-  Filter, 
   Calendar, 
   CalendarRange, 
   ShoppingCart, 
-  Clock, 
-  CheckCircle2, 
-  AlertCircle, 
   ExternalLink, 
   Edit3, 
-  Receipt, 
   Download, 
   Printer, 
-  FileSpreadsheet, 
-  User, 
-  Shield, 
-  Sparkles,
-  ChevronDown,
   X,
   Building,
-  Tag,
   Check,
   Copy,
   FlaskConical
@@ -1517,7 +1505,7 @@ export default function ApprovedPurchasingTracker({
                 <tbody>
                   {filteredEntries
                     .filter(e => e.purchaseProgress === "pending_purchase")
-                    .map((item, idx) => (
+                    .map((item) => (
                       <tr key={item.key} className="hover:bg-slate-50">
                         <td className="border border-slate-300 p-2 text-center">
                           <span className="inline-block w-4 h-4 border border-slate-400 rounded-xs"></span>

@@ -5,17 +5,11 @@ import {
   ProgressStatus, 
   ProgressFilterState 
 } from "../../types/progress";
-import { STATUS_CONFIG, CATEGORY_CONFIG } from "../../data/initialProgressData";
+import { CATEGORY_CONFIG } from "../../data/initialProgressData";
 import { 
   Sparkles, 
   Plus, 
-  Calendar, 
-  FolderGit2, 
-  Tag, 
-  Paperclip, 
-  User, 
-  Edit3, 
-  Trash2 
+  FolderGit2 
 } from "lucide-react";
 
 interface ProgressKanbanViewProps {

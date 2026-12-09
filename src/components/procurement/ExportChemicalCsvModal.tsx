@@ -1,18 +1,14 @@
 import React, { useState, useMemo } from "react";
 import { 
   Calendar, 
-  CalendarRange, 
   Download, 
   X, 
-  FileSpreadsheet, 
-  CheckCircle2, 
   FlaskConical, 
   Copy, 
   Check, 
   Filter,
   Search,
   AlertCircle,
-  ExternalLink,
   ShieldCheck
 } from "lucide-react";
 import { ProcurementItem } from "../../types/procurement";
@@ -20,8 +16,7 @@ import { extractDateOnly, getTodayTaipeiDate } from "../../utils/dateUtils";
 import { 
   extractChemicalLines, 
   exportChemicalsToCsv, 
-  generateBatchChemicalsTxt,
-  FlatChemicalItem 
+  generateBatchChemicalsTxt 
 } from "../../utils/chemicalExportUtils";
 
 interface ExportChemicalCsvModalProps {
@@ -135,14 +130,12 @@ export default function ExportChemicalCsvModal({
   }, [allChemicalLines, statusFilter, datePreset, effectiveRange, keywordSearch]);
 
   // Total statistics
-  const { totalQty, totalAmount } = useMemo(() => {
-    let qty = 0;
+  const { totalAmount } = useMemo(() => {
     let amt = 0;
     filteredChemicals.forEach((c) => {
-      qty += c.quantity || 1;
       amt += c.estimatedTotalPrice || 0;
     });
-    return { totalQty: qty, totalAmount: amt };
+    return { totalAmount: amt };
   }, [filteredChemicals]);
 
   if (!isOpen) return null;

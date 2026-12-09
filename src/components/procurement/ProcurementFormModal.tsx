@@ -22,16 +22,12 @@ import {
   Cpu, 
   Plus, 
   Trash2, 
-  Sparkles, 
   History, 
   Check, 
   AlertCircle,
   Building2,
-  DollarSign,
   ExternalLink,
   Layers,
-  ChevronDown,
-  ChevronUp,
   Store,
   Coins
 } from "lucide-react";
@@ -441,8 +437,6 @@ export default function ProcurementFormModal({
     const requisitionItemName = items.length === 1 
       ? primaryItem.itemName.trim() 
       : `${primaryItem.itemName.trim()} 等 ${items.length} 筆品項`;
-
-    const requiresProfessorApproval = grandTotal >= 3000 || items.some(it => convertToTwdEstimate(it.estimatedUnitPrice, it.currency || "TWD") >= 3000);
 
     onSubmit({
       applicantName,

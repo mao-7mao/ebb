@@ -4,7 +4,6 @@ import { CATEGORY_CONFIG, STATUS_CONFIG } from "../../data/initialProgressData";
 import { 
   X, 
   Calendar, 
-  Tag, 
   ExternalLink, 
   Sparkles, 
   Edit3, 

@@ -90,24 +90,6 @@ export const members: Member[] = [
     ]
   },
   {
-    "id": "eko",
-    "name_zh": "唐瑜陽",
-    "name_en": "Eko",
-    "role": "113碩班",
-    "role_en": "Master's Student",
-    "research_topic": {
-      "title_zh": "藻類生質塑膠與異味控制",
-      "title_en": "Algae-Based Bioplastics & Swine Farm Odor Control",
-      "keywords": [
-        "藻類",
-        "生質塑膠",
-        "異味處理"
-      ]
-    },
-    "description": "探索利用藻類生物質來製造環保塑膠的可能性，以及養豬場異味除臭與減碳之環境控制技術。 / Exploring the feasibility of utilizing algal biomass for eco-friendly bioplastics, alongside odor control and carbon mitigation systems for swine farm environments.",
-    "duties": []
-  },
-  {
     "id": "martin",
     "name_zh": "陳泯熏",
     "name_en": "Martin",
@@ -222,6 +204,83 @@ export const members: Member[] = [
 ];
 
 export const meetings: Meeting[] = [
+  {
+    "id": "m_1796614519045",
+    "date": "2026/12/03",
+    "archive_group": "DECEMBER 2026",
+    "title": "Role of biochar in alkali-activated materials: mechanisms, performance and\ncarbon sequestration effects",
+    "speaker": "Martin",
+    "speaker_id": "martin",
+    "status": "completed",
+    "status_label": "✓ Completed",
+    "search": "Role of biochar in alkali-activated materials: mechanisms, performance and\ncarbon sequestration effects Martin 2026/12/03 DECEMBER 2026"
+  },
+  {
+    "id": "m_1796614519042",
+    "date": "2026/12/03",
+    "archive_group": "DECEMBER 2026",
+    "title": "From agricultural waste to active films: Enhanced crystallinity of spent\nmushroom substrate-derived cellulose via deep eutectic solvent-based\nmicrowave-assisted pretreatment and its application in reinforcing\nCMC-based composite films",
+    "speaker": "Sonali",
+    "speaker_id": "sonali",
+    "status": "completed",
+    "status_label": "✓ Completed",
+    "search": "From agricultural waste to active films: Enhanced crystallinity of spent\nmushroom substrate-derived cellulose via deep eutectic solvent-based\nmicrowave-assisted pretreatment and its application in reinforcing\nCMC-based composite films Sonali 2026/12/03 DECEMBER 2026"
+  },
+  {
+    "id": "m_1793259510410",
+    "date": "2026/10/29",
+    "archive_group": "OCTOBER 2026",
+    "title": "Syntheses and polymerization of monoterpene-based (meth)acrylates: IBO(M)A as a relevant monomer for industrial applications",
+    "speaker": "Alpha",
+    "speaker_id": "alpha",
+    "status": "completed",
+    "status_label": "✓ Completed",
+    "search": "Syntheses and polymerization of monoterpene-based (meth)acrylates: IBO(M)A as a relevant monomer for industrial applications Alpha 2026/10/29 OCTOBER 2026"
+  },
+  {
+    "id": "m_1793259510409",
+    "date": "2026/10/29",
+    "archive_group": "OCTOBER 2026",
+    "title": "Enhancing the Water Resistance of Carboxymethyl Cellulose Films with Cellulose Nanofibers from Spent Coffee Grounds and Grapeseed Oil",
+    "speaker": "Fanny",
+    "speaker_id": "fanny",
+    "status": "completed",
+    "status_label": "✓ Completed",
+    "search": "Enhancing the Water Resistance of Carboxymethyl Cellulose Films with Cellulose Nanofibers from Spent Coffee Grounds and Grapeseed Oil Fanny 2026/10/29 OCTOBER 2026"
+  },
+  {
+    "id": "m_1792932703351",
+    "date": "2026/10/15",
+    "archive_group": "OCTOBER 2026",
+    "title": "Green concrete made from MSWI residues derived eco-cement and bottom ash aggregates",
+    "speaker": "Peter",
+    "speaker_id": "peter",
+    "status": "completed",
+    "status_label": "✓ Completed",
+    "search": "Green concrete made from MSWI residues derived eco-cement and bottom ash aggregates Peter 2026/10/15 OCTOBER 2026"
+  },
+  {
+    "id": "m_1792932588254",
+    "date": "2026/10/15",
+    "archive_group": "OCTOBER 2026",
+    "title": "Enhancing the mechanical and barrier properties of biobased polyester incorporated with carboxylated cellulose nanofibers",
+    "speaker": "Kalin",
+    "speaker_id": "kalin",
+    "status": "completed",
+    "status_label": "✓ Completed",
+    "search": "Enhancing the mechanical and barrier properties of biobased polyester incorporated with carboxylated cellulose nanofibers Kalin 2026/10/15 OCTOBER 2026"
+  },
+  {
+    "id": "m_1792932588253",
+    "date": "2026/10/15",
+    "archive_group": "OCTOBER 2026",
+    "title": "Influence of glycerol, eggshells, and genipin on hydrophobicity and rigidity of antioxidant locust bean milling dust-derived bioplastics",
+    "speaker": "Nina",
+    "speaker_id": "nina",
+    "status": "completed",
+    "status_label": "✓ Completed",
+    "search": "Influence of glycerol, eggshells, and genipin on hydrophobicity and rigidity of antioxidant locust bean milling dust-derived bioplastics Nina 2026/10/15 OCTOBER 2026"
+  },
   {
     "id": "m_1785724881358_kalin",
     "date": "2026/07/23",
@@ -355,4 +414,3 @@ export const meetings: Meeting[] = [
     "search": "Sustainable Packaging Materials fanny"
   }
 ];
-

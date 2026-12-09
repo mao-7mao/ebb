@@ -11,14 +11,11 @@ import {
   X, 
   Plus, 
   Trash2, 
-  Calendar, 
   Tag, 
   Paperclip, 
   Sparkles, 
   Check, 
-  Flag, 
-  FolderGit2, 
-  Layers 
+  Flag 
 } from "lucide-react";
 
 interface ProgressEntryModalProps {

@@ -14,7 +14,6 @@ import {
   Maximize2,
   Minimize2,
   Layers,
-  Filter,
   Wind,
   ChevronLeft,
   ChevronRight,
@@ -23,9 +22,6 @@ import {
   ArrowUpDown,
   ArrowUp,
   ArrowDown,
-  SlidersHorizontal,
-  Sliders,
-  Sparkles,
   X
 } from "lucide-react";
 import QRCodeLib from "qrcode";
@@ -52,7 +48,7 @@ type SortKey = "no" | "nameZh" | "nameEn" | "formula" | "cas" | "cabinet";
 type Density = "compact" | "comfortable";
 
 // Helper to format chemical formula subscripts (e.g. H2O -> H₂O, Fe2(SO4)3 -> Fe₂(SO₄)₃)
-function formatChemicalFormula(formula: string, searchQuery?: string): React.ReactNode {
+function formatChemicalFormula(formula: string): React.ReactNode {
   if (!formula || formula === "—" || formula === "-") return <span className="text-slate-400">—</span>;
   
   const parts = formula.split(/(\d+)/);
@@ -976,7 +972,6 @@ export default function ChemicalInventory({ onBackToHome }: ChemicalInventoryPro
                 <tbody className="divide-y divide-[#e5e5e0]/60">
                   {paginatedItems.map((item, idx) => {
                     const isToxic = item.cabinet === "D";
-                    const isGas = item.cabinet === "Gas";
 
                     return (
                       <tr 

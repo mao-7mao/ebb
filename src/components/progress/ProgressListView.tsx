@@ -9,7 +9,6 @@ import {
   ChevronDown, 
   ChevronRight, 
   Plus, 
-  Calendar, 
   Sparkles, 
   Tag, 
   Paperclip, 
@@ -18,11 +17,9 @@ import {
   Trash2, 
   Clock, 
   AlertCircle, 
-  CheckCircle2, 
   FolderGit2, 
   Send, 
   Check, 
-  User, 
   Layers 
 } from "lucide-react";
 

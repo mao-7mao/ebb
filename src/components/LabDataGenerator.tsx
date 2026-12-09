@@ -5,7 +5,6 @@ import {
   Database, 
   UserPlus, 
   CalendarPlus, 
-  Calendar,
   Code, 
   Copy, 
   Download, 
@@ -14,7 +13,6 @@ import {
   Edit3, 
   Check, 
   RefreshCw, 
-  Layers, 
   FileJson, 
   Sparkles, 
   ShieldCheck, 
@@ -25,7 +23,6 @@ import {
   AlertCircle,
   Plus,
   TrendingUp,
-  Lock,
   Wrench
 } from "lucide-react";
 import InstrumentManagementTab from "./studio/InstrumentManagementTab";

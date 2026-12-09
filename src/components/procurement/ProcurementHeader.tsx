@@ -6,9 +6,7 @@ import {
   Lock, 
   ShieldCheck, 
   LogOut,
-  SlidersHorizontal,
-  RefreshCw,
-  Cloud
+  RefreshCw
 } from "lucide-react";
 
 interface ProcurementHeaderProps {

@@ -30,11 +30,6 @@ export const DEFAULT_SHOPPING_PLATFORMS: string[] = [
   "原廠直接訂購"
 ];
 
-// 角色安全權限密碼 (預設密碼，支援修改與各端獨立驗證)
-export const DEFAULT_ROLE_PASSWORDS = {
-  admin: "ebbadmin"          // 系統管理者
-};
-
 // 幣種符號與換算匯率參考 (提供台幣、美元、人民幣即時對照)
 export const CURRENCY_CONFIG: Record<"TWD" | "USD" | "CNY", { label: string; nameZh: string; symbol: string; approxRateToTwd: number }> = {
   TWD: { label: "新台幣 (TWD)", nameZh: "台幣 TWD", symbol: "NT$", approxRateToTwd: 1 },

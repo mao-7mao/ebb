@@ -4,22 +4,13 @@ import {
   CombinedMember, 
   ProgressFilterState 
 } from "../../types/progress";
-import { CATEGORY_CONFIG, STATUS_CONFIG } from "../../data/initialProgressData";
+import { CATEGORY_CONFIG } from "../../data/initialProgressData";
 import { 
   Sparkles, 
   Plus, 
-  ZoomIn, 
-  ZoomOut, 
   Calendar, 
-  ChevronLeft, 
-  ChevronRight, 
-  Tag, 
-  FolderGit2, 
-  Layers, 
   GraduationCap, 
-  Send, 
-  FileText, 
-  AlertCircle 
+  FileText 
 } from "lucide-react";
 
 interface ProgressTimelineViewProps {
@@ -94,7 +85,7 @@ export default function ProgressTimelineView({
   }, [entries, filterState]);
 
   // Determine timeline boundary dates (Default start is TODAY)
-  const { startDate, endDate, totalDays, monthsList } = useMemo(() => {
+  const { startDate, endDate, monthsList } = useMemo(() => {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
@@ -470,7 +461,6 @@ export default function ProgressTimelineView({
                 const d = new Date(e.date + "T00:00:00");
                 return d >= startDate && d <= endDate;
               });
-              const keyCount = memberEntries.filter((e) => e.is_key_event).length;
 
               return (
                 <div
