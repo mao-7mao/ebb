@@ -42,6 +42,9 @@ export const EXTERNAL_LINKS = {
   // 3. 儀器預約與管理系統 (Instrument Reservation & Management)
   // ==========================================================================
   instrumentReservationScriptUrl: "https://script.google.com/macros/s/AKfycbwA4Z3wVMCMni_Uf0sMI4PsGXIETXuvZdf9_e_se-c5cY0T9PFXYH1ppphJgnhcAvRcHQ/exec",
+
+  // 外借儀器報價統計（已連結至 Google Sheet）
+  externalInstrumentQuoteScriptUrl: ((typeof import.meta !== "undefined" && (import.meta as any).env?.VITE_EXTERNAL_INSTRUMENT_QUOTE_GAS_URL) as string) || "https://script.google.com/macros/library/d/1wPJchAev6GpblkFa0pGMjlpqxIpfSDBldtcosKef3ZACVR_hcXxJ6AHH/8",
   
   // Data Studio 儀器管理後台
   instrumentManagementScriptUrl: "https://script.google.com/macros/s/AKfycbxW_eU9PEZZLPJ6EVuXQDVeAz9itpwfFWPHViNWxov-tBMNRtmLG4gW1ahya2kSJpBc/exec",

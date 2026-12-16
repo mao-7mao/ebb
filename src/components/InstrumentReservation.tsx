@@ -8,7 +8,8 @@ import {
   Copy, 
   Info, 
   Maximize2,
-  Minimize2
+  Minimize2,
+  ChartNoAxesCombined
 } from "lucide-react";
 import QRCodeLib from "qrcode";
 import { EXTERNAL_LINKS } from "../config/externalLinks";
@@ -18,7 +19,11 @@ interface InstrumentReservationProps {
 }
 
 export default function InstrumentReservation({ onBackToHome }: InstrumentReservationProps) {
-  const scriptUrl = EXTERNAL_LINKS.instrumentReservationScriptUrl;
+  const [activeView, setActiveView] = useState<"booking" | "quotes">("booking");
+  const bookingUrl = EXTERNAL_LINKS.instrumentReservationScriptUrl;
+  const quoteUrl = EXTERNAL_LINKS.externalInstrumentQuoteScriptUrl;
+  const isQuoteView = activeView === "quotes";
+  const scriptUrl = isQuoteView ? quoteUrl : bookingUrl;
   const [iframeKey, setIframeKey] = useState<number>(Date.now());
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [showQrModal, setShowQrModal] = useState<boolean>(false);
@@ -56,6 +61,13 @@ export default function InstrumentReservation({ onBackToHome }: InstrumentReserv
     setIsFullscreen(!isFullscreen);
   };
 
+  const handleViewChange = (view: "booking" | "quotes") => {
+    if (view === activeView) return;
+    setActiveView(view);
+    setIsLoading(true);
+    setIframeKey(Date.now());
+  };
+
   return (
     <div className={`space-y-6 transition-all ${isFullscreen ? "fixed inset-0 z-50 bg-[#f4f1ea] p-4 lg:p-6 overflow-y-auto" : ""}`}>
       {/* Header bar & controls */}
@@ -70,10 +82,12 @@ export default function InstrumentReservation({ onBackToHome }: InstrumentReserv
             </span>
           </div>
           <h2 className="text-2xl md:text-3xl font-bold text-[#1a1a1a] font-serif flex items-center gap-2">
-            Instrument Reservation System
+            {isQuoteView ? "External Instrument Quote Statistics" : "Instrument Reservation System"}
           </h2>
           <p className="text-xs md:text-sm text-slate-500 max-w-xl font-sans">
-            Online reservation and timetable scheduling for EBB lab analytical equipment, autoclaves, spectrophotometers, and bioreactors.
+            {isQuoteView
+              ? "Track price quotations for instruments borrowed from external laboratories and facilities."
+              : "Online reservation and timetable scheduling for EBB lab analytical equipment, autoclaves, spectrophotometers, and bioreactors."}
           </p>
         </div>
 
@@ -125,6 +139,29 @@ export default function InstrumentReservation({ onBackToHome }: InstrumentReserv
         </div>
       </div>
 
+      <div className="bg-[#fdfdfc] border border-[#e5e5e0] rounded-sm p-2 shadow-sm flex flex-col sm:flex-row gap-2">
+        <button
+          type="button"
+          onClick={() => handleViewChange("booking")}
+          className={`flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm text-sm font-bold transition ${
+            !isQuoteView ? "bg-[#1b4372] text-white shadow-sm" : "bg-[#f8f8f5] text-slate-600 hover:bg-[#eae6dc]"
+          }`}
+        >
+          <Wrench className="w-4 h-4" />
+          Instrument Booking
+        </button>
+        <button
+          type="button"
+          onClick={() => handleViewChange("quotes")}
+          className={`flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm text-sm font-bold transition ${
+            isQuoteView ? "bg-[#1b4372] text-white shadow-sm" : "bg-[#f8f8f5] text-slate-600 hover:bg-[#eae6dc]"
+          }`}
+        >
+          <ChartNoAxesCombined className="w-4 h-4" />
+          外借儀器報價統計
+        </button>
+      </div>
+
       {/* Main Reservation Iframe Display Container */}
       <div 
         ref={containerRef}
@@ -136,7 +173,9 @@ export default function InstrumentReservation({ onBackToHome }: InstrumentReserv
         {isLoading && (
           <div className="absolute inset-0 bg-[#fdfdfc]/90 z-20 flex flex-col items-center justify-center gap-3 backdrop-blur-xs">
             <div className="w-10 h-10 border-3 border-[#1b4372]/20 border-t-[#1b4372] rounded-full animate-spin"></div>
-            <p className="text-xs font-bold text-[#1b4372] font-serif">Loading Instrument Reservation...</p>
+            <p className="text-xs font-bold text-[#1b4372] font-serif">
+              {isQuoteView ? "Loading External Instrument Quotes..." : "Loading Instrument Reservation..."}
+            </p>
             <p className="text-[11px] text-slate-400 font-mono">Connecting to Google Apps Script</p>
           </div>
         )}
@@ -145,7 +184,7 @@ export default function InstrumentReservation({ onBackToHome }: InstrumentReserv
         <iframe
           key={iframeKey}
           src={scriptUrl}
-          title="EBB Lab Instrument Reservation"
+          title={isQuoteView ? "EBB Lab External Instrument Quote Statistics" : "EBB Lab Instrument Reservation"}
           className="w-full h-full border-0 rounded-sm"
           onLoad={() => setIsLoading(false)}
           allow="camera; microphone; geolocation"
@@ -156,7 +195,11 @@ export default function InstrumentReservation({ onBackToHome }: InstrumentReserv
         <div className="p-3 bg-[#f8f8f5] border-t border-[#e5e5e0] text-xs text-slate-600 flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-[11px]">
             <Info className="w-3.5 h-3.5 text-[#1b4372] shrink-0" />
-            <span>Booking Notice: Please arrive on time and complete the equipment logbook after usage.</span>
+            <span>
+              {isQuoteView
+                ? "Quote data is synchronized from the linked Google Sheet. Please confirm rates with the providing facility before use."
+                : "Booking Notice: Please arrive on time and complete the equipment logbook after usage."}
+            </span>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <button
@@ -165,7 +208,7 @@ export default function InstrumentReservation({ onBackToHome }: InstrumentReserv
               className="text-[11px] font-mono text-[#1b4372] hover:underline flex items-center gap-1 font-bold"
             >
               {copied ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
-              <span>{copied ? "Link Copied" : "Copy Booking URL"}</span>
+              <span>{copied ? "Link Copied" : isQuoteView ? "Copy Quote URL" : "Copy Booking URL"}</span>
             </button>
           </div>
         </div>
@@ -178,7 +221,7 @@ export default function InstrumentReservation({ onBackToHome }: InstrumentReserv
             <div className="flex items-center justify-between border-b border-[#e5e5e0] pb-3">
               <h3 className="text-base font-bold text-[#1b4372] font-serif flex items-center gap-2">
                 <QrCode className="w-4 h-4 text-[#8d734a]" />
-                Scan to Book on Mobile
+                {isQuoteView ? "Scan Quote Statistics on Mobile" : "Scan to Book on Mobile"}
               </h3>
               <button
                 type="button"
@@ -204,7 +247,7 @@ export default function InstrumentReservation({ onBackToHome }: InstrumentReserv
             </div>
 
             <p className="text-xs text-slate-600 font-sans leading-relaxed">
-              Scan this QR Code with your smartphone camera to access the instrument reservation app on mobile.
+              Scan this QR Code with your smartphone camera to access this page on mobile.
             </p>
 
             <div className="flex gap-2 justify-center pt-2">
