@@ -205,6 +205,39 @@ export const members: Member[] = [
 
 export const meetings: Meeting[] = [
   {
+    "id": "m_1796873280212",
+    "date": "2026/12/10",
+    "archive_group": "DECEMBER 2026",
+    "title": "Aliphatic polycarbonate modified poly(ethylene furandicarboxylate)\nmaterials with improved ductility, toughness and high CO2\nbarrier performance",
+    "speaker": "Kalin",
+    "speaker_id": "kalin",
+    "status": "completed",
+    "status_label": "✓ Completed",
+    "search": "Aliphatic polycarbonate modified poly(ethylene furandicarboxylate)\nmaterials with improved ductility, toughness and high CO2\nbarrier performance Kalin 2026/12/10 DECEMBER 2026"
+  },
+  {
+    "id": "m_1796873233177",
+    "date": "2026/12/10",
+    "archive_group": "DECEMBER 2026",
+    "title": "Tuning thermo-mechanical properties of poly(lactic acid) films through\nblending with bioderived poly(alkylene furanoate)s with different alkyl\nchain length for sustainable packaging",
+    "speaker": "Safira",
+    "speaker_id": "safira",
+    "status": "completed",
+    "status_label": "✓ Completed",
+    "search": "Tuning thermo-mechanical properties of poly(lactic acid) films through\nblending with bioderived poly(alkylene furanoate)s with different alkyl\nchain length for sustainable packaging Safira 2026/12/10 DECEMBER 2026"
+  },
+  {
+    "id": "m_1796873233175",
+    "date": "2026/12/10",
+    "archive_group": "DECEMBER 2026",
+    "title": "Pressing metakaolin-based one-part geopolymers: Influence of the mix design on microstructural and physical properties ",
+    "speaker": "Kevin",
+    "speaker_id": "kevin",
+    "status": "completed",
+    "status_label": "✓ Completed",
+    "search": "Pressing metakaolin-based one-part geopolymers: Influence of the mix design on microstructural and physical properties  Kevin 2026/12/10 DECEMBER 2026"
+  },
+  {
     "id": "m_1796614519045",
     "date": "2026/12/03",
     "archive_group": "DECEMBER 2026",

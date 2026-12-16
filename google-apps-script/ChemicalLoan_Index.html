@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EBB Lab 外借藥品登記 | External Chemical Borrowing</title>
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --surface: #fdfdfc;
+      --surface-soft: #f8f7f3;
+      --border: #e5e1d6;
+      --primary: #1b4372;
+      --primary-hover: #122e4f;
+      --gold: #8d734a;
+      --text: #1a1a1a;
+      --muted: #64748b;
+      --amber-bg: #fef3c7;
+      --amber-border: #f59e0b;
+      --amber-text: #92400e;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+    }
+
+    .badge-ebb {
+      background: var(--primary);
+      color: #fff;
+      font-style: normal;
+      font-family: system-ui, sans-serif;
+      padding: 2px 7px;
+      border-radius: 3px;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      margin: 4px 0 2px;
+      font-size: 22px;
+      font-family: Georgia, "Times New Roman", "Noto Serif TC", serif;
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #eae6dc;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #fee2e2;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 11px;
+    }
+
+    /* KPI Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .stat-box.toxic .stat-value {
+      color: #b45309;
+    }
+
+    /* Section Header */
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      font-family: Georgia, "Times New Roman", "Noto Serif TC", serif;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.span-2 {
+      grid-column: span 2;
+    }
+
+    .field.span-3 {
+      grid-column: span 3;
+    }
+
+    @media (max-width: 780px) {
+      .field.span-2, .field.span-3 { grid-column: span 1; }
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .req {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      font-size: 13px;
+      border: 1px solid #d6d2c7;
+      border-radius: 4px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(27, 67, 114, 0.12);
+    }
+
+    .amount-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 8px;
+    }
+
+    /* Toxic Toggle Box */
+    .toxic-panel {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px 14px;
+      transition: all 0.2s ease;
+    }
+
+    .toxic-panel.active {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .radio-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toxic-purpose-wrap {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #d97706;
+    }
+
+    .toxic-hint {
+      font-size: 11px;
+      color: var(--amber-text);
+      margin: 4px 0 8px;
+    }
+
+    .form-footer {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status-banner {
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      display: none;
+      margin-bottom: 12px;
+    }
+
+    .status-banner.show { display: block; }
+    .status-banner.success {
+      background: var(--success-bg);
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .status-banner.error {
+      background: var(--danger-bg);
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    /* Toolbar & Filters */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      background: #fff;
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: #334155;
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 11px;
+      border-bottom: 1px solid #efede6;
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tr.row-toxic {
+      background: #fffbeb;
+    }
+
+    .tag-toxic {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      white-space: nowrap;
+    }
+
+    .tag-normal {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .actions-cell {
+      display: flex;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    /* Confirm Modal */
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+      max-width: 400px;
+      width: calc(100% - 32px);
+      background: var(--surface);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="card header">
+      <div>
+        <div class="eyebrow">
+          <span class="badge-ebb">EBB LAB</span>
+          <span data-i18n="eyebrow">EXTERNAL CHEMICAL BORROWING LOG</span>
+        </div>
+        <h1 data-i18n="title">外借藥品登記系統</h1>
+        <p class="subtitle" data-i18n="subtitle">紀錄友校或他組借用本實驗室藥品之明細、用量與毒化物法定用途</p>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn" id="btnReload" onclick="loadRecords()">
+          ↻ <span data-i18n="reload">重新整理</span>
+        </button>
+        <button type="button" class="btn" id="btnExport" onclick="exportCsv()">
+          ↓ <span data-i18n="exportCsv">匯出 CSV</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="btnLang" onclick="toggleLang()">
+          🌐 <span id="langSwitchText">English</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <section class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label" data-i18n="statTotal">累計外借筆數</div>
+        <div class="stat-value" id="statTotal">--</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label" data-i18n="statMonth">本月外借筆數</div>
+        <div class="stat-value" id="statMonth">--</div>
+      </div>
+      <div class="stat-box toxic">
+        <div class="stat-label" data-i18n="statToxic">毒化物借用筆數</div>
+        <div class="stat-value" id="statToxic">--</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label" data-i18n="statGroups">借用課題組數</div>
+        <div class="stat-value" id="statGroups">--</div>
+      </div>
+    </section>
+
+    <!-- Borrowing Form -->
+    <section class="card">
+      <h2 class="section-title">
+        <span id="formHeading" data-i18n="formTitleAdd">新增外借藥品登記</span>
+        <span id="editingBadge" class="hidden muted mono"></span>
+      </h2>
+
+      <div id="statusBanner" class="status-banner"></div>
+
+      <form id="loanForm" onsubmit="handleSubmit(event)">
+        <input type="hidden" id="editingId" value="" />
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="borrowDate"><span data-i18n="lblDate">借用日期</span><span class="req">*</span></label>
+            <input type="date" id="borrowDate" required />
+          </div>
+
+          <div class="field">
+            <label for="borrower"><span data-i18n="lblBorrower">借用人姓名</span><span class="req">*</span></label>
+            <input type="text" id="borrower" required data-i18n-placeholder="phBorrower" placeholder="例如：王小明" />
+          </div>
+
+          <div class="field">
+            <label for="researchGroup"><span data-i18n="lblGroup">借用課題組 / 實驗室</span><span class="req">*</span></label>
+            <input type="text" id="researchGroup" list="groupSuggestions" required data-i18n-placeholder="phGroup" placeholder="例如：生技系 陳教授實驗室" />
+            <datalist id="groupSuggestions"></datalist>
+          </div>
+
+          <div class="field span-2">
+            <label for="chemicalName"><span data-i18n="lblChemical">借用藥品名稱</span><span class="req">*</span></label>
+            <input type="text" id="chemicalName" list="chemicalSuggestions" required data-i18n-placeholder="phChemical" placeholder="例如：Methanol / 氯仿 / Sodium Hydroxide" />
+            <datalist id="chemicalSuggestions"></datalist>
+          </div>
+
+          <div class="field">
+            <label for="amount"><span data-i18n="lblAmount">借用用量與單位</span><span class="req">*</span></label>
+            <div class="amount-row">
+              <input type="text" id="amount" required data-i18n-placeholder="phAmount" placeholder="例如：50" />
+              <select id="unit" required>
+                <option value="mL">mL</option>
+                <option value="L">L</option>
+                <option value="g">g</option>
+                <option value="mg">mg</option>
+                <option value="kg">kg</option>
+                <option value="μL">μL</option>
+                <option value="瓶 (Bottle)">瓶 (Bottle)</option>
+                <option value="其他 (Other)">其他 (Other)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="casSpec" data-i18n="lblCas">CAS No. / 廠牌規格 (選填)</label>
+            <input type="text" id="casSpec" data-i18n-placeholder="phCas" placeholder="例如：67-56-1 / HPLC grade" />
+          </div>
+
+          <div class="field">
+            <label for="contact" data-i18n="lblContact">聯絡方式 (選填)</label>
+            <input type="text" id="contact" data-i18n-placeholder="phContact" placeholder="分機、手機或 Email" />
+          </div>
+
+          <div class="field">
+            <label for="handler" data-i18n="lblHandler">EBB 經手人 (選填)</label>
+            <input type="text" id="handler" data-i18n-placeholder="phHandler" placeholder="本實驗室核對人員" />
+          </div>
+
+          <!-- Toxic Chemical Check -->
+          <div class="field span-3">
+            <div id="toxicPanel" class="toxic-panel">
+              <label>
+                <span data-i18n="lblIsToxic">是否為列管毒性化學物質 (毒化物)？</span><span class="req">*</span>
+              </label>
+              <div class="radio-group">
+                <label class="radio-opt">
+                  <input type="radio" name="isToxic" value="no" checked onchange="toggleToxicSection()" />
+                  <span data-i18n="optNotToxic">否 — 一般藥品 / 試劑</span>
+                </label>
+                <label class="radio-opt" style="color: #92400e;">
+                  <input type="radio" name="isToxic" value="yes" onchange="toggleToxicSection()" />
+                  <span data-i18n="optIsToxic">是 — 列管毒化物（須註明用途）</span>
+                </label>
+              </div>
+
+              <div id="toxicPurposeWrap" class="toxic-purpose-wrap hidden">
+                <label for="toxicPurpose" style="color: #92400e;">
+                  <span data-i18n="lblToxicPurpose">毒化物用途說明</span><span class="req">*</span>
+                </label>
+                <p class="toxic-hint" data-i18n="toxicHint">
+                  依毒性及關注化學物質管理規定，外借毒化物務必填寫明確實驗用途，以利後續申報與稽核。
+                </p>
+                <textarea id="toxicPurpose" rows="2" data-i18n-placeholder="phToxicPurpose" placeholder="請說明實驗名稱、分析方法或具體用途..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="field span-3">
+            <label for="notes" data-i18n="lblNotes">備註 (選填)</label>
+            <input type="text" id="notes" data-i18n-placeholder="phNotes" placeholder="例如：預計歸還原瓶、或分裝取用等說明" />
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <span class="muted" data-i18n="formSyncNote">送出後將即時寫入連結的 Google 試算表。</span>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn hidden" id="btnCancelEdit" onclick="resetForm()" data-i18n="cancelEdit">取消編輯</button>
+            <button type="button" class="btn" onclick="resetForm()" data-i18n="clearForm">清除表單</button>
+            <button type="submit" class="btn btn-primary" id="btnSubmit" data-i18n="submitAdd">送出借用登記</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Records List -->
+    <section class="card">
+      <h2 class="section-title">
+        <span data-i18n="recordsTitle">外借藥品紀錄清冊</span>
+        <span class="muted mono" id="recordCountLabel"></span>
+      </h2>
+
+      <div class="toolbar">
+        <input type="text" id="searchInput" class="search-input" oninput="renderTable()" data-i18n-placeholder="phSearch" placeholder="搜尋借用人、課題組、藥品名稱、用途或編號..." />
+        <div class="filter-group">
+          <button type="button" class="btn btn-sm filter-btn active" data-filter="all" onclick="setFilter('all')" data-i18n="filterAll">全部</button>
+          <button type="button" class="btn btn-sm filter-btn" data-filter="toxic" onclick="setFilter('toxic')" data-i18n="filterToxic">僅毒化物</button>
+          <button type="button" class="btn btn-sm filter-btn" data-filter="normal" onclick="setFilter('normal')" data-i18n="filterNormal">一般藥品</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="thDate">借用日期 / 編號</th>
+              <th data-i18n="thBorrower">借用人 / 課題組</th>
+              <th data-i18n="thChemical">藥品名稱 / 規格</th>
+              <th data-i18n="thAmount">用量</th>
+              <th data-i18n="thToxic">毒化物 / 用途說明</th>
+              <th data-i18n="thMeta">經手人 / 備註</th>
+              <th data-i18n="thActions">操作</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody">
+            <tr>
+              <td colspan="7" class="empty-state" data-i18n="loading">正在載入 Google 試算表紀錄...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Delete Confirmation Dialog -->
+  <dialog id="deleteDialog">
+    <h3 style="margin:0 0 8px; font-size:16px; color:#1b4372;" data-i18n="confirmDeleteTitle">確認刪除此筆紀錄？</h3>
+    <p id="deleteSummary" style="margin:0; font-size:13px; color:#475569;"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" onclick="closeDeleteDialog()" data-i18n="cancel">取消</button>
+      <button type="button" class="btn btn-danger" id="btnConfirmDelete" onclick="confirmDelete()" data-i18n="delete">確認刪除</button>
+    </div>
+  </dialog>
+
+  <script>
+    var I18N = {
+      zh: {
+        eyebrow: 'EXTERNAL CHEMICAL BORROWING LOG',
+        title: '外借藥品登記系統',
+        subtitle: '紀錄他組或友校借用本實驗室藥品之明細、用量與毒化物法定用途',
+        reload: '重新整理',
+        exportCsv: '匯出 CSV',
+        langSwitch: 'English',
+        statTotal: '累計外借筆數',
+        statMonth: '本月外借筆數',
+        statToxic: '毒化物借用筆數',
+        statGroups: '借用課題組數',
+        formTitleAdd: '新增外借藥品登記',
+        formTitleEdit: '編輯外借藥品紀錄',
+        lblDate: '借用日期',
+        lblBorrower: '借用人姓名',
+        lblGroup: '借用課題組 / 實驗室',
+        lblChemical: '借用藥品名稱',
+        lblAmount: '借用用量與單位',
+        lblCas: 'CAS No. / 廠牌規格 (選填)',
+        lblContact: '聯絡方式 (選填)',
+        lblHandler: 'EBB 經手人 (選填)',
+        lblIsToxic: '是否為列管毒性化學物質 (毒化物)？',
+        optNotToxic: '否 — 一般藥品 / 試劑',
+        optIsToxic: '是 — 列管毒化物（須註明用途）',
+        lblToxicPurpose: '毒化物用途說明',
+        toxicHint: '依毒性及關注化學物質管理規定，外借毒化物務必填寫明確實驗用途，以利後續申報與稽核。',
+        lblNotes: '備註 (選填)',
+        phBorrower: '例如：王小明',
+        phGroup: '例如：生技系 陳教授課題組',
+        phChemical: '例如：Methanol / Chloroform / Sodium Hydroxide',
+        phAmount: '例如：50',
+        phCas: '例如：67-56-1 / HPLC grade',
+        phContact: '分機、手機或 Email',
+        phHandler: '本實驗室核對人員',
+        phToxicPurpose: '請說明實驗名稱、分析方法或具體用途...',
+        phNotes: '例如：自備樣品瓶分裝、或預計歸還說明',
+        phSearch: '搜尋借用人、課題組、藥品名稱、用途或編號...',
+        formSyncNote: '送出後將即時寫入連結的 Google 試算表。',
+        cancelEdit: '取消編輯',
+        clearForm: '清除表單',
+        submitAdd: '送出借用登記',
+        submitEdit: '儲存修改',
+        submitting: '儲存中...',
+        recordsTitle: '外借藥品紀錄清冊',
+        filterAll: '全部',
+        filterToxic: '僅毒化物',
+        filterNormal: '一般藥品',
+        thDate: '借用日期 / 編號',
+        thBorrower: '借用人 / 課題組',
+        thChemical: '藥品名稱 / 規格',
+        thAmount: '用量',
+        thToxic: '毒化物 / 用途說明',
+        thMeta: '經手人 / 備註',
+        thActions: '操作',
+        loading: '正在載入 Google 試算表紀錄...',
+        empty: '目前沒有符合條件的藥品外借紀錄。',
+        tagToxic: '毒化物',
+        tagNormal: '一般藥品',
+        edit: '編輯',
+        del: '刪除',
+        confirmDeleteTitle: '確認刪除此筆紀錄？',
+        cancel: '取消',
+        delete: '確認刪除',
+        deleting: '刪除中...',
+        msgSaved: '已成功登記藥品外借紀錄！',
+        msgUpdated: '已更新該筆藥品外借紀錄！',
+        msgDeleted: '已刪除該筆紀錄。',
+        errToxicPurpose: '此藥品標記為毒化物，請務必填寫用途說明。',
+        errLoad: '讀取紀錄失敗：',
+        errSave: '儲存失敗：',
+        countText: function (shown, total) { return '顯示 ' + shown + ' / 共 ' + total + ' 筆'; }
+      },
+      en: {
+        eyebrow: 'EXTERNAL CHEMICAL BORROWING LOG',
+        title: 'External Chemical Borrowing Log',
+        subtitle: 'Record chemicals borrowed by external labs/research groups, amounts used, and regulated toxic chemical purposes.',
+        reload: 'Refresh',
+        exportCsv: 'Export CSV',
+        langSwitch: '中文',
+        statTotal: 'Total Loans',
+        statMonth: 'This Month',
+        statToxic: 'Toxic Chemicals',
+        statGroups: 'Research Groups',
+        formTitleAdd: 'New Chemical Borrowing Entry',
+        formTitleEdit: 'Edit Borrowing Record',
+        lblDate: 'Borrow Date',
+        lblBorrower: 'Borrower Name',
+        lblGroup: 'Research Group / Lab',
+        lblChemical: 'Chemical Name',
+        lblAmount: 'Amount & Unit',
+        lblCas: 'CAS No. / Brand & Spec (Optional)',
+        lblContact: 'Contact Info (Optional)',
+        lblHandler: 'EBB Lab Handler (Optional)',
+        lblIsToxic: 'Is this a Regulated Toxic Chemical?',
+        optNotToxic: 'No — General Chemical / Reagent',
+        optIsToxic: 'Yes — Toxic Chemical (Purpose Required)',
+        lblToxicPurpose: 'Purpose of Toxic Chemical Usage',
+        toxicHint: 'Per toxic chemical regulations, a clear experimental purpose is mandatory for auditing and compliance.',
+        lblNotes: 'Notes (Optional)',
+        phBorrower: 'e.g. Alex Wang',
+        phGroup: 'e.g. Prof. Chen Lab, Dept. of Chemistry',
+        phChemical: 'e.g. Methanol / Chloroform / Sodium Hydroxide',
+        phAmount: 'e.g. 50',
+        phCas: 'e.g. 67-56-1 / HPLC grade',
+        phContact: 'Phone, ext., or email',
+        phHandler: 'EBB lab member verifying loan',
+        phToxicPurpose: 'Specify experiment name, analytical method, or intended use...',
+        phNotes: 'e.g. Dispensed into borrower vial, return note, etc.',
+        phSearch: 'Search borrower, group, chemical, purpose, or ID...',
+        formSyncNote: 'Entries are synced directly to the linked Google Sheet.',
+        cancelEdit: 'Cancel Edit',
+        clearForm: 'Clear',
+        submitAdd: 'Submit Record',
+        submitEdit: 'Save Changes',
+        submitting: 'Saving...',
+        recordsTitle: 'Borrowing History',
+        filterAll: 'All',
+        filterToxic: 'Toxic Only',
+        filterNormal: 'General',
+        thDate: 'Date / ID',
+        thBorrower: 'Borrower / Group',
+        thChemical: 'Chemical / Spec',
+        thAmount: 'Amount',
+        thToxic: 'Toxic / Purpose',
+        thMeta: 'Handler / Notes',
+        thActions: 'Actions',
+        loading: 'Loading records from Google Sheet...',
+        empty: 'No chemical borrowing records match your criteria.',
+        tagToxic: 'Toxic',
+        tagNormal: 'General',
+        edit: 'Edit',
+        del: 'Delete',
+        confirmDeleteTitle: 'Delete this borrowing record?',
+        cancel: 'Cancel',
+        delete: 'Delete',
+        deleting: 'Deleting...',
+        msgSaved: 'Chemical borrowing record saved successfully!',
+        msgUpdated: 'Borrowing record updated successfully!',
+        msgDeleted: 'Record deleted.',
+        errToxicPurpose: 'Usage purpose is required when borrowing a toxic chemical.',
+        errLoad: 'Failed to load records: ',
+        errSave: 'Failed to save: ',
+        countText: function (shown, total) { return 'Showing ' + shown + ' of ' + total; }
+      }
+    };
+
+    var lang = 'zh';
+    try {
+      var savedLang = localStorage.getItem('ebb_chem_loan_lang');
+      if (savedLang === 'en' || savedLang === 'zh') lang = savedLang;
+    } catch (e) {}
+
+    var allRecords = [];
+    var currentFilter = 'all';
+    var pendingDeleteId = null;
+
+    function t(key) {
+      return (I18N[lang] && I18N[lang][key]) || I18N.zh[key] || key;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function todayISO() {
+      var d = new Date();
+      var y = d.getFullYear();
+      var m = ('0' + (d.getMonth() + 1)).slice(-2);
+      var day = ('0' + d.getDate()).slice(-2);
+      return y + '-' + m + '-' + day;
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-TW';
+      document.getElementById('langSwitchText').textContent = t('langSwitch');
+
+      var nodes = document.querySelectorAll('[data-i18n]');
+      nodes.forEach(function (el) {
+        var key = el.getAttribute('data-i18n');
+        if (key && typeof t(key) === 'string') {
+          el.textContent = t(key);
+        }
+      });
+
+      var phNodes = document.querySelectorAll('[data-i18n-placeholder]');
+      phNodes.forEach(function (el) {
+        var key = el.getAttribute('data-i18n-placeholder');
+        if (key && typeof t(key) === 'string') {
+          el.setAttribute('placeholder', t(key));
+        }
+      });
+
+      var isEditing = !!document.getElementById('editingId').value;
+      document.getElementById('formHeading').textContent = isEditing ? t('formTitleEdit') : t('formTitleAdd');
+      document.getElementById('btnSubmit').textContent = isEditing ? t('submitEdit') : t('submitAdd');
+
+      renderTable();
+    }
+
+    function toggleLang() {
+      lang = lang === 'zh' ? 'en' : 'zh';
+      try { localStorage.setItem('ebb_chem_loan_lang', lang); } catch (e) {}
+      applyTranslations();
+    }
+
+    function showBanner(type, message) {
+      var el = document.getElementById('statusBanner');
+      el.className = 'status-banner show ' + type;
+      el.textContent = message;
+      if (type === 'success') {
+        setTimeout(function () {
+          el.classList.remove('show');
+        }, 4000);
+      }
+    }
+
+    function hideBanner() {
+      document.getElementById('statusBanner').className = 'status-banner';
+    }
+
+    function getToxicSelection() {
+      var checked = document.querySelector('input[name="isToxic"]:checked');
+      return checked && checked.value === 'yes';
+    }
+
+    function toggleToxicSection() {
+      var isToxic = getToxicSelection();
+      var panel = document.getElementById('toxicPanel');
+      var wrap = document.getElementById('toxicPurposeWrap');
+      var textarea = document.getElementById('toxicPurpose');
+
+      if (isToxic) {
+        panel.classList.add('active');
+        wrap.classList.remove('hidden');
+        textarea.required = true;
+      } else {
+        panel.classList.remove('active');
+        wrap.classList.add('hidden');
+        textarea.required = false;
+      }
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-filter') === filter);
+      });
+      renderTable();
+    }
+
+    function populateSuggestions(suggestions) {
+      var groupList = document.getElementById('groupSuggestions');
+      var chemList = document.getElementById('chemicalSuggestions');
+      groupList.innerHTML = (suggestions.groups || [])
+        .map(function (g) { return '<option value="' + escapeHtml(g) + '"></option>'; })
+        .join('');
+      chemList.innerHTML = (suggestions.chemicals || [])
+        .map(function (c) { return '<option value="' + escapeHtml(c) + '"></option>'; })
+        .join('');
+    }
+
+    function loadRecords() {
+      var btn = document.getElementById('btnReload');
+      btn.disabled = true;
+      document.getElementById('recordsBody').innerHTML =
+        '<tr><td colspan="7" class="empty-state">' + escapeHtml(t('loading')) + '</td></tr>';
+
+      google.script.run
+        .withSuccessHandler(function (res) {
+          btn.disabled = false;
+          allRecords = (res && res.records) || [];
+          var stats = (res && res.stats) || { total: 0, thisMonth: 0, toxicCount: 0, groupCount: 0 };
+          document.getElementById('statTotal').textContent = stats.total;
+          document.getElementById('statMonth').textContent = stats.thisMonth;
+          document.getElementById('statToxic').textContent = stats.toxicCount;
+          document.getElementById('statGroups').textContent = stats.groupCount;
+          if (res && res.suggestions) populateSuggestions(res.suggestions);
+          renderTable();
+        })
+        .withFailureHandler(function (err) {
+          btn.disabled = false;
+          showBanner('error', t('errLoad') + (err && err.message ? err.message : String(err)));
+          document.getElementById('recordsBody').innerHTML =
+            '<tr><td colspan="7" class="empty-state">' + escapeHtml(t('errLoad') + (err && err.message ? err.message : err)) + '</td></tr>';
+        })
+        .getLoanRecords();
+    }
+
+    function getFilteredRecords() {
+      var q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      return allRecords.filter(function (r) {
+        if (currentFilter === 'toxic' && !r.isToxic) return false;
+        if (currentFilter === 'normal' && r.isToxic) return false;
+        if (!q) return true;
+        var haystack = [
+          r.id, r.borrowDate, r.borrower, r.contact, r.researchGroup,
+          r.chemicalName, r.casSpec, r.amount, r.unit, r.toxicPurpose, r.handler, r.notes
+        ].join(' ').toLowerCase();
+        return haystack.indexOf(q) !== -1;
+      });
+    }
+
+    function renderTable() {
+      var tbody = document.getElementById('recordsBody');
+      var filtered = getFilteredRecords();
+      document.getElementById('recordCountLabel').textContent =
+        I18N[lang].countText(filtered.length, allRecords.length);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">' + escapeHtml(t('empty')) + '</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function (r) {
+        var toxicCell = r.isToxic
+          ? '<span class="tag-toxic">⚠ ' + escapeHtml(t('tagToxic')) + '</span>' +
+            '<div style="margin-top:4px; color:#92400e; font-weight:600;">' + escapeHtml(r.toxicPurpose || '-') + '</div>'
+          : '<span class="tag-normal">' + escapeHtml(t('tagNormal')) + '</span>';
+
+        var metaLines = [];
+        if (r.handler) metaLines.push('EBB: ' + escapeHtml(r.handler));
+        if (r.notes) metaLines.push(escapeHtml(r.notes));
+
+        return (
+          '<tr class="' + (r.isToxic ? 'row-toxic' : '') + '">' +
+            '<td>' +
+              '<div style="font-weight:700;">' + escapeHtml(r.borrowDate) + '</div>' +
+              '<div class="mono muted">' + escapeHtml(r.id) + '</div>' +
+            '</td>' +
+            '<td>' +
+              '<div style="font-weight:700;">' + escapeHtml(r.borrower) + '</div>' +
+              '<div class="muted">' + escapeHtml(r.researchGroup) + '</div>' +
+              (r.contact ? '<div class="muted">' + escapeHtml(r.contact) + '</div>' : '') +
+            '</td>' +
+            '<td>' +
+              '<div style="font-weight:700; color:#1b4372;">' + escapeHtml(r.chemicalName) + '</div>' +
+              (r.casSpec ? '<div class="mono muted">' + escapeHtml(r.casSpec) + '</div>' : '') +
+            '</td>' +
+            '<td class="mono" style="font-weight:700; white-space:nowrap;">' +
+              escapeHtml(r.amount) + ' ' + escapeHtml(r.unit) +
+            '</td>' +
+            '<td>' + toxicCell + '</td>' +
+            '<td class="muted">' + (metaLines.length ? metaLines.join('<br>') : '-') + '</td>' +
+            '<td>' +
+              '<div class="actions-cell">' +
+                '<button type="button" class="btn btn-sm" onclick="startEdit(\'' + escapeHtml(r.id) + '\')">' + escapeHtml(t('edit')) + '</button>' +
+                '<button type="button" class="btn btn-sm btn-danger" onclick="openDeleteDialog(\'' + escapeHtml(r.id) + '\')">' + escapeHtml(t('del')) + '</button>' +
+              '</div>' +
+            '</td>' +
+          '</tr>'
+        );
+      }).join('');
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      hideBanner();
+
+      var isToxic = getToxicSelection();
+      var toxicPurpose = document.getElementById('toxicPurpose').value.trim();
+      if (isToxic && !toxicPurpose) {
+        showBanner('error', t('errToxicPurpose'));
+        document.getElementById('toxicPurpose').focus();
+        return;
+      }
+
+      var editingId = document.getElementById('editingId').value.trim();
+      var payload = {
+        id: editingId || undefined,
+        borrowDate: document.getElementById('borrowDate').value,
+        borrower: document.getElementById('borrower').value.trim(),
+        contact: document.getElementById('contact').value.trim(),
+        researchGroup: document.getElementById('researchGroup').value.trim(),
+        chemicalName: document.getElementById('chemicalName').value.trim(),
+        casSpec: document.getElementById('casSpec').value.trim(),
+        amount: document.getElementById('amount').value.trim(),
+        unit: document.getElementById('unit').value,
+        isToxic: isToxic,
+        toxicPurpose: isToxic ? toxicPurpose : '',
+        handler: document.getElementById('handler').value.trim(),
+        notes: document.getElementById('notes').value.trim()
+      };
+
+      var submitBtn = document.getElementById('btnSubmit');
+      submitBtn.disabled = true;
+      submitBtn.textContent = t('submitting');
+
+      var runner = google.script.run
+        .withSuccessHandler(function () {
+          submitBtn.disabled = false;
+          resetForm();
+          showBanner('success', editingId ? t('msgUpdated') : t('msgSaved'));
+          loadRecords();
+        })
+        .withFailureHandler(function (err) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = editingId ? t('submitEdit') : t('submitAdd');
+          showBanner('error', t('errSave') + (err && err.message ? err.message : String(err)));
+        });
+
+      if (editingId) {
+        runner.updateLoanRecord(payload);
+      } else {
+        runner.submitLoanRecord(payload);
+      }
+    }
+
+    function startEdit(recordId) {
+      var rec = allRecords.find(function (r) { return r.id === recordId; });
+      if (!rec) return;
+      hideBanner();
+
+      document.getElementById('editingId').value = rec.id;
+      document.getElementById('borrowDate').value = rec.borrowDate || todayISO();
+      document.getElementById('borrower').value = rec.borrower || '';
+      document.getElementById('contact').value = rec.contact || '';
+      document.getElementById('researchGroup').value = rec.researchGroup || '';
+      document.getElementById('chemicalName').value = rec.chemicalName || '';
+      document.getElementById('casSpec').value = rec.casSpec || '';
+      document.getElementById('amount').value = rec.amount || '';
+
+      var unitEl = document.getElementById('unit');
+      var hasOption = Array.prototype.some.call(unitEl.options, function (opt) { return opt.value === rec.unit; });
+      if (!hasOption && rec.unit) {
+        var opt = document.createElement('option');
+        opt.value = rec.unit;
+        opt.textContent = rec.unit;
+        unitEl.appendChild(opt);
+      }
+      unitEl.value = rec.unit || 'mL';
+
+      var radioVal = rec.isToxic ? 'yes' : 'no';
+      document.querySelector('input[name="isToxic"][value="' + radioVal + '"]').checked = true;
+      document.getElementById('toxicPurpose').value = rec.toxicPurpose || '';
+      toggleToxicSection();
+
+      document.getElementById('handler').value = rec.handler || '';
+      document.getElementById('notes').value = rec.notes || '';
+
+      document.getElementById('formHeading').textContent = t('formTitleEdit');
+      document.getElementById('editingBadge').textContent = rec.id;
+      document.getElementById('editingBadge').classList.remove('hidden');
+      document.getElementById('btnCancelEdit').classList.remove('hidden');
+      document.getElementById('btnSubmit').textContent = t('submitEdit');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetForm() {
+      document.getElementById('loanForm').reset();
+      document.getElementById('editingId').value = '';
+      document.getElementById('borrowDate').value = todayISO();
+      document.querySelector('input[name="isToxic"][value="no"]').checked = true;
+      toggleToxicSection();
+
+      document.getElementById('formHeading').textContent = t('formTitleAdd');
+      document.getElementById('editingBadge').textContent = '';
+      document.getElementById('editingBadge').classList.add('hidden');
+      document.getElementById('btnCancelEdit').classList.add('hidden');
+      document.getElementById('btnSubmit').textContent = t('submitAdd');
+    }
+
+    function openDeleteDialog(recordId) {
+      var rec = allRecords.find(function (r) { return r.id === recordId; });
+      if (!rec) return;
+      pendingDeleteId = recordId;
+      document.getElementById('deleteSummary').textContent =
+        rec.id + ' · ' + rec.borrower + ' (' + rec.researchGroup + ') — ' + rec.chemicalName + ' ' + rec.amount + ' ' + rec.unit;
+      document.getElementById('deleteDialog').showModal();
+    }
+
+    function closeDeleteDialog() {
+      pendingDeleteId = null;
+      document.getElementById('deleteDialog').close();
+    }
+
+    function confirmDelete() {
+      if (!pendingDeleteId) return;
+      var btn = document.getElementById('btnConfirmDelete');
+      btn.disabled = true;
+      btn.textContent = t('deleting');
+
+      google.script.run
+        .withSuccessHandler(function () {
+          btn.disabled = false;
+          btn.textContent = t('delete');
+          closeDeleteDialog();
+          showBanner('success', t('msgDeleted'));
+          loadRecords();
+        })
+        .withFailureHandler(function (err) {
+          btn.disabled = false;
+          btn.textContent = t('delete');
+          closeDeleteDialog();
+          showBanner('error', t('errSave') + (err && err.message ? err.message : String(err)));
+        })
+        .deleteLoanRecord(pendingDeleteId);
+    }
+
+    function exportCsv() {
+      var rows = getFilteredRecords();
+      var header = [
+        'ID', 'Timestamp', 'Borrow Date', 'Borrower', 'Contact',
+        'Research Group', 'Chemical Name', 'CAS/Spec', 'Amount', 'Unit',
+        'Toxic Chemical', 'Toxic Purpose', 'EBB Handler', 'Notes'
+      ];
+      var csvLines = [header.join(',')];
+      rows.forEach(function (r) {
+        var cols = [
+          r.id, r.timestamp, r.borrowDate, r.borrower, r.contact,
+          r.researchGroup, r.chemicalName, r.casSpec, r.amount, r.unit,
+          r.isToxic ? 'Yes' : 'No', r.toxicPurpose, r.handler, r.notes
+        ].map(function (v) {
+          return '"' + String(v || '').replace(/"/g, '""') + '"';
+        });
+        csvLines.push(cols.join(','));
+      });
+
+      var blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'EBB_Chemical_Borrowing_' + todayISO() + '.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Init
+    document.getElementById('borrowDate').value = todayISO();
+    toggleToxicSection();
+    applyTranslations();
+    loadRecords();
+  </script>
+</body>
+</html>
