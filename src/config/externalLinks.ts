@@ -47,7 +47,7 @@ export const EXTERNAL_LINKS = {
   externalInstrumentQuoteScriptUrl: ((typeof import.meta !== "undefined" && (import.meta as any).env?.VITE_EXTERNAL_INSTRUMENT_QUOTE_GAS_URL) as string) || "https://script.google.com/macros/s/AKfycbybbUMlinDiNCRWFuhaTA-7bctQEvSYDbNtK5ZiK8EdmukqZ9Lkw22aZ63zn78dRd1d/exec",
 
   // 外借藥品登記系統（供他組借用本實驗室藥品登記，對應 google-apps-script/ChemicalLoan_Code.gs + ChemicalLoan_Index.html）
-  externalChemicalLoanScriptUrl: ((typeof import.meta !== "undefined" && (import.meta as any).env?.VITE_EXTERNAL_CHEMICAL_LOAN_GAS_URL) as string) || "https://script.google.com/macros/s/AKfycbwjLxobSFBAMFF8Kx4mM48jYYzz5nz5Ms2MnkroVQ78VacQ4CYZGKnuBw2ZYJKDv2os/exec",
+  externalChemicalLoanScriptUrl: ((typeof import.meta !== "undefined" && (import.meta as any).env?.VITE_EXTERNAL_CHEMICAL_LOAN_GAS_URL) as string) || "https://script.google.com/macros/s/AKfycbw0cpVnh0okQpEROwV9BQUYombLi-csypurHe9wLo8hTWRzFc3fcHZJzOwK0p4VnCr_/exec",
   
   // Data Studio 儀器管理後台
   instrumentManagementScriptUrl: "https://script.google.com/macros/s/AKfycbxW_eU9PEZZLPJ6EVuXQDVeAz9itpwfFWPHViNWxov-tBMNRtmLG4gW1ahya2kSJpBc/exec",
