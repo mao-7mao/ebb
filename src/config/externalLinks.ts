@@ -44,7 +44,7 @@ export const EXTERNAL_LINKS = {
   instrumentReservationScriptUrl: "https://script.google.com/macros/s/AKfycbwA4Z3wVMCMni_Uf0sMI4PsGXIETXuvZdf9_e_se-c5cY0T9PFXYH1ppphJgnhcAvRcHQ/exec",
 
   // 外借儀器報價統計（已連結至 Google Sheet）
-  externalInstrumentQuoteScriptUrl: ((typeof import.meta !== "undefined" && (import.meta as any).env?.VITE_EXTERNAL_INSTRUMENT_QUOTE_GAS_URL) as string) || "https://script.google.com/macros/library/d/1wPJchAev6GpblkFa0pGMjlpqxIpfSDBldtcosKef3ZACVR_hcXxJ6AHH/8",
+  externalInstrumentQuoteScriptUrl: ((typeof import.meta !== "undefined" && (import.meta as any).env?.VITE_EXTERNAL_INSTRUMENT_QUOTE_GAS_URL) as string) || "https://script.google.com/macros/s/AKfycbw17oxd_6FtyITFQ2VC_NO7rXsydAtUjKV6L58rP3f7kqfmKNhoSzRqQ21kgIqddCN_/exec",
   
   // Data Studio 儀器管理後台
   instrumentManagementScriptUrl: "https://script.google.com/macros/s/AKfycbxW_eU9PEZZLPJ6EVuXQDVeAz9itpwfFWPHViNWxov-tBMNRtmLG4gW1ahya2kSJpBc/exec",
