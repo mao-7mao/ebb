@@ -230,12 +230,24 @@ export default function ProcurementSystem() {
       }
 
       if (allFetchedItems.length > 0) {
+        let latestMerged: ProcurementItem[] = [];
         setItems(prevItems => {
           const merged = mergeProcurementItems(prevItems, allFetchedItems);
+          latestMerged = merged;
           try {
             localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(merged));
           } catch (e) {}
           return merged;
+        });
+
+        setSelectedItem(prevSelected => {
+          if (!prevSelected) return null;
+          const refreshed = latestMerged.find(
+            it =>
+              (prevSelected.requisitionNo && it.requisitionNo === prevSelected.requisitionNo) ||
+              it.id === prevSelected.id
+          );
+          return refreshed || prevSelected;
         });
 
         const timeStr = new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" });

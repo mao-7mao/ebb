@@ -191,10 +191,22 @@ export default function ProcurementDetailModal({
 
     // Build standard document lines
     const docItemsTable = itemsList.map((it, idx) => {
-      const spec = it.specModel || (it.chemicalDetails ? `${it.chemicalDetails.purity || ""} ${it.chemicalDetails.packageSize || ""}` : "");
-      const unitPr = it.estimatedUnitPrice ? `${it.currency || "TWD"} ${it.estimatedUnitPrice.toLocaleString()}` : "無";
-      const totPr = `NT$ ${(it.estimatedTotalPrice || 0).toLocaleString()}`;
-      return `[項次 ${idx + 1}] ${it.itemName}\n   • 規格/型號: ${spec || "標準規格"}\n   • 數量單位: ${it.quantity} ${it.unit}\n   • 單價/總價: ${unitPr} (折合 ${totPr})\n   • 建議廠商/平台: ${it.vendorName || "未指定"} (${it.platform || "自選平台"})\n   • 參考網址: ${it.productUrl || "無網址"}`;
+      const specParts: string[] = [];
+      if (it.chemicalDetails?.chemicalEnglishName) specParts.push(it.chemicalDetails.chemicalEnglishName);
+      if (it.chemicalDetails?.casNumber) specParts.push(`CAS: ${it.chemicalDetails.casNumber}`);
+      if (it.chemicalDetails?.purity) specParts.push(`純度: ${it.chemicalDetails.purity}`);
+      if (it.chemicalDetails?.packageSize) specParts.push(`包裝: ${it.chemicalDetails.packageSize}`);
+      if (it.chemicalDetails?.brand) specParts.push(`廠牌: ${it.chemicalDetails.brand}`);
+      if (it.consumableDetails?.specModel) specParts.push(it.consumableDetails.specModel);
+      if (it.equipmentDetails?.modelNumber) specParts.push(`型號: ${it.equipmentDetails.modelNumber}`);
+      if (specParts.length === 0 && (it as any).specModel) specParts.push((it as any).specModel);
+      const spec = specParts.join(" / ");
+
+      const lineTotal = it.estimatedTotalPrice || ((it.quantity || 1) * (it.estimatedUnitPrice || 0));
+      const lineUnit = it.estimatedUnitPrice || (it.quantity ? Math.round(lineTotal / it.quantity) : 0);
+      const unitPr = lineUnit > 0 ? `${it.currency || "TWD"} ${lineUnit.toLocaleString()}` : "無";
+      const totPr = `NT$ ${lineTotal.toLocaleString()}`;
+      return `[項次 ${idx + 1}] ${it.itemName}\n   • 規格/藥品資訊: ${spec || "標準規格"}\n   • 數量單位: ${it.quantity} ${it.unit}\n   • 單價/總價: ${unitPr} (折合 ${totPr})\n   • 建議廠商/平台: ${it.vendorName || item.vendorName || "未指定"} (${it.platform || item.platform || "自選平台"})\n   • 參考網址: ${it.productUrl || "無網址"}`;
     }).join("\n\n");
 
     // Case 1: Approved Email
@@ -395,7 +407,9 @@ export default function ProcurementDetailModal({
                   NT$ {(item.actualPurchaseInfo?.actualTotalPrice || item.estimatedTotalPrice).toLocaleString()}
                 </span>
                 <span className="text-[10px] text-slate-400 block font-mono">
-                  {item.quantity} {item.unit} × @ NT$ {(item.actualPurchaseInfo?.actualUnitPrice || item.estimatedUnitPrice).toLocaleString()}
+                  {item.items && item.items.length > 1
+                    ? `共 ${item.items.length} 筆品項合計`
+                    : `${item.quantity} ${item.unit} × @ NT$ ${(item.actualPurchaseInfo?.actualUnitPrice || item.estimatedUnitPrice).toLocaleString()}`}
                 </span>
               </div>
             </div>
@@ -603,6 +617,7 @@ export default function ProcurementDetailModal({
                     <tbody className="divide-y divide-slate-100">
                       {displayItemsList.map((line, idx) => {
                         const lineTotal = line.estimatedTotalPrice || ((line.quantity || 1) * (line.estimatedUnitPrice || 0));
+                        const lineUnitPrice = line.estimatedUnitPrice || (line.quantity ? Math.round(lineTotal / line.quantity) : 0);
                         return (
                           <tr key={line.id || idx} className="hover:bg-slate-50/60 transition">
                             <td className="p-2 text-center font-mono font-bold text-slate-500">
@@ -654,7 +669,7 @@ export default function ProcurementDetailModal({
                             </td>
                             <td className="p-2 text-right font-mono text-slate-700">
                               {line.currency && line.currency !== "TWD" ? `${line.currency} ` : "NT$ "}
-                              {line.estimatedUnitPrice?.toLocaleString()}
+                              {lineUnitPrice.toLocaleString()}
                             </td>
                             <td className="p-2 text-right font-mono font-bold text-[#1b4372]">
                               NT$ {lineTotal.toLocaleString()}

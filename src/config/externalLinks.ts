@@ -23,10 +23,10 @@ export const EXTERNAL_LINKS = {
   // 【請在此貼入】請購系統 Google Apps Script Webhook 網址 (部署為網頁應用程式後的 URL，以 /exec 結尾)
   // 範例: "https://script.google.com/macros/s/AKfycbx.../exec"
   // ==========================================================================
-  procurementWebhookUrl: ((typeof import.meta !== "undefined" && (import.meta as any).env?.VITE_PROCUREMENT_GAS_WEBHOOK_URL) as string) || "https://script.google.com/macros/s/AKfycbyProCMJzLJaeoFl6l36ZG0lOObj1Gv4oQZJStursvvFKIOmmWfVRP32-W82erix7dM/exec",
+  procurementWebhookUrl: ((typeof import.meta !== "undefined" && (import.meta as any).env?.VITE_PROCUREMENT_GAS_WEBHOOK_URL) as string) || "https://script.google.com/macros/s/AKfycbz7UPjkGEmgE8rw50IGuP0hMzU7hfNISpwlbgteNbi6wdb6keGc_ViwBLV0Gog9mnE/exec",
 
   // 請購系統對應的 Google 試算表或 Google 表單網址 (供管理備查)
-  procurementSheetUrl: "https://script.google.com/macros/s/AKfycbyProCMJzLJaeoFl6l36ZG0lOObj1Gv4oQZJStursvvFKIOmmWfVRP32-W82erix7dM/exec",
+  procurementSheetUrl: "https://script.google.com/macros/s/AKfycbz7UPjkGEmgE8rw50IGuP0hMzU7hfNISpwlbgteNbi6wdb6keGc_ViwBLV0Gog9mnE/exec",
 
   // ==========================================================================
   // 2. 進度報告與成員管理 (Progress Tracking & Member Sync)
