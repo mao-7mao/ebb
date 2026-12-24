@@ -95,14 +95,14 @@ function highlightMatch(text: string, query: string): React.ReactNode {
 }
 
 export default function ChemicalInventory({ onBackToHome }: ChemicalInventoryProps) {
-  const spreadsheetId = EXTERNAL_LINKS.chemicalSpreadsheetId;
+  const chemicalInventoryUrl = EXTERNAL_LINKS.chemicalInventorySheetUrl;
   const cabinets = EXTERNAL_LINKS.chemicalCabinets;
 
   // Selected cabinet filter ("ALL" or specific cabinet ID "A", "B", "C", "D", "E", "Gas")
   const [selectedCabinetId, setSelectedCabinetId] = useState<string>("ALL");
 
   // Tab view: clean optimized table/cards vs raw spreadsheet embed
-  const [activeTab, setActiveTab] = useState<"clean" | "embed">("clean");
+  const [activeTab, setActiveTab] = useState<"clean" | "embed">("embed");
   const [viewMode, setViewMode] = useState<"table" | "grid">("table");
   const [density, setDensity] = useState<Density>("compact");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -137,14 +137,12 @@ export default function ChemicalInventory({ onBackToHome }: ChemicalInventoryPro
   }, [cabinets, selectedCabinetId]);
 
   const activeSheetUrl = useMemo(() => {
-    const gid = currentCabinetConfig.gid;
-    return `https://docs.google.com/spreadsheets/d/${spreadsheetId}/edit?gid=${gid}#gid=${gid}`;
-  }, [spreadsheetId, currentCabinetConfig]);
+    return chemicalInventoryUrl;
+  }, [chemicalInventoryUrl]);
 
   const embedUrl = useMemo(() => {
-    const gid = currentCabinetConfig.gid;
-    return `https://docs.google.com/spreadsheets/d/${spreadsheetId}/htmlembed?gid=${gid}&widget=false&chrome=false&single=true`;
-  }, [spreadsheetId, currentCabinetConfig]);
+    return chemicalInventoryUrl;
+  }, [chemicalInventoryUrl]);
 
   // Generate QR code for mobile quick scan
   useEffect(() => {
@@ -314,48 +312,20 @@ export default function ChemicalInventory({ onBackToHome }: ChemicalInventoryPro
     return parsedList;
   };
 
-  // Fetch all cabinets
+  // The inventory is now maintained and rendered by the Apps Script web app.
+  // Keep the legacy optimized-view state empty rather than fetching the original
+  // Google Sheet directly.
   const loadAllChemicalCabinets = async () => {
     setIsLoading(true);
     setErrorMsg(null);
-    setLoadingProgress("Fetching cabinets A, B, C, D, E & Gas...");
-
-    try {
-      const promises = cabinets.map(async (cab) => {
-        const csvUrl = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx=out:csv&gid=${cab.gid}`;
-        try {
-          const res = await fetch(csvUrl);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const text = await res.text();
-          const rows = parseCSV(text);
-          return extractItemsForCabinet(cab, rows);
-        } catch (err) {
-          console.warn(`Failed to fetch cabinet ${cab.id}:`, err);
-          return [];
-        }
-      });
-
-      const results = await Promise.all(promises);
-      const combined = results.flat();
-
-      if (combined.length > 0) {
-        setItems(combined);
-      } else {
-        setItems(getDefaultLabChemicals());
-      }
-    } catch (err: any) {
-      console.error("Error loading chemical cabinets:", err);
-      setErrorMsg("Could not load some cabinets from Google Sheets.");
-      setItems(getDefaultLabChemicals());
-    } finally {
-      setIsLoading(false);
-      setLoadingProgress("");
-    }
+    setLoadingProgress("");
+    setItems([]);
+    setIsLoading(false);
   };
 
   useEffect(() => {
     loadAllChemicalCabinets();
-  }, [spreadsheetId]);
+  }, []);
 
   // Reset pagination when search query or cabinet selection or letter filter changes
   useEffect(() => {
@@ -513,7 +483,7 @@ export default function ChemicalInventory({ onBackToHome }: ChemicalInventoryPro
               }`}
             >
               <Eye className="w-3.5 h-3.5" />
-              <span>Spreadsheet Embed</span>
+              <span>Inventory System</span>
             </button>
           </div>
 
@@ -557,12 +527,13 @@ export default function ChemicalInventory({ onBackToHome }: ChemicalInventoryPro
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#1b4372] hover:bg-[#102844] text-white rounded-sm text-xs font-bold uppercase tracking-wider shadow-xs transition active:scale-95"
           >
             <ExternalLink className="w-3.5 h-3.5" />
-            <span>Open Sheet</span>
+            <span>Open Inventory</span>
           </a>
         </div>
       </div>
 
-      {/* Sticky/Pinned Navigation & Filter Bar */}
+      {/* Legacy optimized-view controls */}
+      {activeTab === "clean" && (
       <div className="sticky top-2 z-20 bg-[#fdfdfc] border border-[#e5e5e0] rounded-sm p-3 shadow-md space-y-3 backdrop-blur-md bg-white/95">
         {/* Cabinet Selector Tabs */}
         <div className="flex items-center justify-between gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
@@ -768,6 +739,7 @@ export default function ChemicalInventory({ onBackToHome }: ChemicalInventoryPro
           </div>
         )}
       </div>
+      )}
 
       {/* Main Content Area */}
       {activeTab === "clean" ? (
@@ -1221,13 +1193,13 @@ export default function ChemicalInventory({ onBackToHome }: ChemicalInventoryPro
           )}
         </div>
       ) : (
-        /* EMBED VIEW: Google Spreadsheet Embed for active cabinet */
+        /* EMBED VIEW: Chemical Inventory Google Apps Script */
         <div className={`relative w-full rounded-sm overflow-hidden border border-[#e5e5e0] bg-[#fdfdfc] shadow-sm flex flex-col ${
           isFullscreen ? "h-[calc(100vh-130px)]" : "h-[760px] md:h-[840px]"
         }`}>
           <div className="bg-[#f8f8f5] border-b border-[#e5e5e0] px-4 py-2 flex items-center justify-between text-xs">
             <span className="font-bold text-[#1b4372] font-serif">
-              Google Spreadsheet Embed: {currentCabinetConfig.name}
+              Chemical Inventory System
             </span>
             <a
               href={activeSheetUrl}

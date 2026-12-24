@@ -55,7 +55,8 @@ export const EXTERNAL_LINKS = {
   // ==========================================================================
   // 4. 化學品與耗材清冊 (Chemical & Reagent Inventory)
   // ==========================================================================
-  chemicalInventorySheetUrl: "https://docs.google.com/spreadsheets/d/1fR4pSvZ5sKq6cqzNJPqa9zGyx7Nt14ez/edit?gid=1566311014#gid=1566311014",
+  // Chemical Inventory 已改由 Google Apps Script 網頁提供，不再直接開啟原始試算表。
+  chemicalInventorySheetUrl: "https://script.google.com/macros/s/AKfycbwO4TIFIi7krVhCt5kN8kC8xRUKMg_SCjdS37oRrAC8fHQcEQFwERW2f2b7pt8RTvEVGw/exec",
   
   // Specific spreadsheet ID
   chemicalSpreadsheetId: "1fR4pSvZ5sKq6cqzNJPqa9zGyx7Nt14ez",
